@@ -1,0 +1,4 @@
+interface:
+  display_name: "Audit to Subtasks"
+  short_description: "Turn audits into agent-ready Markdown task briefs"
+  default_prompt: "Use $audit-to-subtasks to convert this audit into a prioritized Markdown remediation folder with dependencies, acceptance criteria, and verification."
