@@ -10,7 +10,7 @@ Kumpulan skill reusable untuk Codex dan agent yang kompatibel. Setiap skill bera
 | --- | --- |
 | [`atomic-commits`](skills/atomic-commits/SKILL.md) | Membagi perubahan kode menjadi commit Git yang fokus, mudah ditinjau, ditelusuri, dan dibatalkan. |
 | [`audit-to-subtasks`](skills/audit-to-subtasks/SKILL.md) | Mengubah temuan audit menjadi folder Markdown berisi indeks dan subtask siap dikerjakan agent, dengan dependensi dan verifikasi. |
-| [`ai-search-audit`](skills/ai-search-audit/SKILL.md) | Mengaudit GEO, AEO, visibilitas pencarian AI, dan SEO teknis website berdasarkan bukti. |
+| [`ai-search-audit`](skills/ai-search-audit/SKILL.md) | Mengaudit GEO, AEO, visibilitas pencarian AI, dan SEO teknis/on-page/off-page website berdasarkan bukti. |
 | [`ai-search-implement`](skills/ai-search-implement/SKILL.md) | Menerapkan dan menguji perbaikan pencarian AI berdasarkan temuan audit pada codebase website. |
 
 ## Instalasi di Codex
@@ -48,6 +48,8 @@ Audit website, lalu terapkan temuan yang terverifikasi pada codebase:
 $ai-search-audit Audit https://example.com untuk GEO, AEO, dan pencarian AI. Buat ai-search-audit.md dengan bukti dan acceptance criteria.
 $ai-search-implement Terapkan temuan terverifikasi dari ai-search-audit.md pada repository ini. Uji secara lokal tanpa deploy.
 ```
+
+Pilih mode quick (default), full, atau pre-launch. Referensi dibaca sesuai kebutuhan; tindakan eksternal dan fakta bisnis yang belum terverifikasi tetap memerlukan keputusan pemilik.
 
 Untuk backlog yang besar, gunakan `$audit-to-subtasks` sebagai tahap perencanaan di antara kedua skill.
 

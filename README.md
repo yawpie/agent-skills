@@ -10,7 +10,7 @@ Reusable agent skills for Codex and compatible agents. Each skill lives in its o
 | --- | --- |
 | [`atomic-commits`](skills/atomic-commits/SKILL.md) | Split task-related code changes into focused, reviewable, traceable Git commits with safety checks. |
 | [`audit-to-subtasks`](skills/audit-to-subtasks/SKILL.md) | Convert audit findings into an indexed folder of agent-ready Markdown task briefs with dependencies and verification. |
-| [`ai-search-audit`](skills/ai-search-audit/SKILL.md) | Audit website GEO, AEO, AI search visibility, and technical SEO with verified evidence. |
+| [`ai-search-audit`](skills/ai-search-audit/SKILL.md) | Audit website GEO, AEO, AI search visibility, and technical/on-page/off-page SEO with verified evidence. |
 | [`ai-search-implement`](skills/ai-search-implement/SKILL.md) | Implement and test evidence-based AI search improvements in a website codebase. |
 
 ## Install in Codex
@@ -50,6 +50,8 @@ Audit a website and apply the verified findings in its codebase:
 $ai-search-audit Audit https://example.com for GEO, AEO and AI search. Write ai-search-audit.md with evidence and acceptance criteria.
 $ai-search-implement Apply verified findings from ai-search-audit.md in this repository. Test locally; do not deploy.
 ```
+
+Choose quick (default), full, or pre-launch audit mode; only relevant references are loaded. Off-site actions and unverified business facts remain owner decisions.
 
 Optionally use `$audit-to-subtasks` between the two skills for a large remediation backlog.
 

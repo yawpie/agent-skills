@@ -1,29 +1,27 @@
-# Inspection matrix
+# Core technical checks
 
-Use applicable checks only. Record direct evidence, affected templates and missing access; do not count a blocked or untested check as a failure without evidence of unintended behavior.
+Use one check per shared root cause; record URL/template, observed and expected behavior, evidence and gaps.
 
-| Area | Inspect | Evidence/interpretation |
+| Group | Inspect | Evidence / interpretation |
 | --- | --- | --- |
-| HTTP/discovery | HTTPS, final status, redirects/loops, soft 404, canonical host, robots.txt, sitemap index and representative entries | Fetch response and headers; sitemap URLs should resolve to intended canonical indexable pages; check accurate lastmod when present. |
-| Indexing | robots rules by actual origin and product, meta robots, X-Robots-Tag, noindex, canonical, duplicate URLs, pagination, hreflang/reciprocity where relevant | Compare conflicting directives and canonical targets. A robots block can prevent discovery of noindex; canonical is a hint, not proof of indexing. Verify index coverage using authorized owner tools. |
-| Delivery | Raw HTML vs rendered DOM; main text, titles, links, structured data; JavaScript errors, hydration, API dependency, lazy/interaction-only content; CDN/WAF responses | Use real HTML and browser DOM evidence; note crawler-specific capabilities rather than assuming every bot renders JS. A 403/429 or challenge may be a delivery issue or intended policy. |
-| Site architecture | Internal crawlable links, descriptive anchors, orphan candidates, navigation, stable URL paths, redirects, mobile usability and accessible landmarks | Sitemap alone does not prove a page is linked or indexed. Consider performance bottlenecks with measured evidence. |
-| AEO | Map natural user questions to pages; direct descriptive answers, headings, meaningful tables/lists/definitions, visible text alternatives, unambiguous units/context | Check factual answer completeness and readability for humans, not arbitrary paragraph length or keyword stuffing. |
-| GEO | Unique first-party facts, useful original examples/data, citations to reliable sources, authorship/provenance, updated dates where appropriate, clear distinctions between claims and evidence | Verify claims against documented sources; never invent statistics, reviews, dates, credentials or guarantees. |
-| Entities | Consistent organization/person/product/place names, official URLs, contacts, attribution, About/contact pages and relevant verified profiles | Identify ambiguity and contradictions; do not create fake profiles or misleading sameAs links. |
-| Structured data | Supported schema types appropriate for page purpose (e.g. Organization, Article, Product, BreadcrumbList, LocalBusiness), JSON-LD syntax, identifiers, matching visible facts, no conflicting duplicates | Validate syntax and provider-specific support separately. FAQ markup is not a generic AI visibility requirement; eligibility varies. |
-| Access policy | Search crawlers vs training crawlers vs user-initiated fetchers, robots rules and WAF/CDN/log evidence | Check current official documentation; maintain privacy/auth and owner's training choices. User-agent simulation alone cannot verify actual crawler identity or access. |
-| Measurement | Index status, query impressions, citations/mentions, factual accuracy, referral sessions, relevant crawler activity | See measurement.md; separate direct observations from proxies. |
+| HTTP | HTTPS/host variants, status, permanent redirects where appropriate, chains/loops, mixed content, missing URL status and useful custom 404 | Compare final origin, headers and actual 404/410 vs soft 404 (error body with 200). |
+| Index | robots.txt per origin, sitemap index/entries, meta robots, X-Robots-Tag, noindex, nosnippet, max-snippet, data-nosnippet and other supported controls | Compare public intent and owner policy; blocked fetch may prevent seeing noindex; snippet constraints may affect eligibility/extraction depending on engine. Do not remove intentional restrictions. |
+| URLs | Stable readable paths, canonical/duplicate variants, pagination, locales/hreflang reciprocity where relevant | Check canonical and alternate targets, redirects and response status. Canonical is a hint, not proof of indexing. |
+| Sitemap | Intended canonical indexable URLs, lastmod accuracy where present, stale/duplicate/error/private URLs | Verify sample responses and source generation; sitemap alone is not proof of discovery/indexing. |
+| Discovery | Crawlable links, broken internal links, anchors, breadcrumbs, navigation, orphan candidates | Bounded crawl/sample; distinguish inaccessible links from broken ones; test relevant templates and external links where feasible. |
+| Rendering | Raw HTML vs rendered DOM, meaningful content, links/metadata, CSR/API dependencies, lazy/interaction-only content, missing JS, login | Measure gap rather than assume every crawler renders JS; check mobile content parity and semantics. |
+| Schema | Type appropriate to page (Organization, Article, Product, BreadcrumbList, LocalBusiness, etc.), valid JSON-LD, stable IDs, no conflicting nodes, facts match visible content | Parse and check provider-specific eligibility separately; FAQ markup not a generic AI requirement. |
+| Crawler policy | Search vs training vs user-initiated clients; relevant Googlebot, OAI-SearchBot and other selected search agents; robots, CDN/WAF, real server logs | Confirm current provider roles/directives; distinguish verified identity from spoofed UA; 403/429/challenge may be intended. Keep privacy, auth, training choices. |
+| Coverage | Owner index inspection, sitemap coverage/error reports and search metrics when authorized | Public site: query is a hint only; accessible != indexed != cited. |
 
-## Provider evidence
+## Provider starting points
 
-Consult current official documentation for the selected surfaces rather than hard-coding changing crawler names or requirements. Starting points:
+Verify current official docs for selected engine, crawler roles and supported controls; avoid hard-coded universal bot rules.
 
-- Google Search generative AI guidance: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
-- Google technical SEO and structured data: https://developers.google.com/search/docs
-- OpenAI crawler roles and controls: https://developers.openai.com/api/docs/bots (search and model-training controls are separate).
-- Microsoft/Bing AI reporting: https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/
-- Perplexity crawler guidance: https://docs.perplexity.ai/guides/bots (verify current endpoint/provider).
+- Google Search / AI features: https://developers.google.com/search/docs
+- OpenAI search vs training: https://developers.openai.com/api/docs/bots
+- Bing Webmaster Tools: https://www.bing.com/webmasters/
+- Perplexity crawler guidance: https://docs.perplexity.ai/guides/bots (verify current URL).
 - Schema vocabulary: https://schema.org/
 
-Check robots directives against provider documentation, not blogs claiming universal bot requirements. If llms.txt is proposed, assess as optional experiment with a maintenance cost, not proof of indexability, AI training, citation or ranking. Do not generate unsupported special metadata or machine-only duplicate content.
+Treat llms.txt and other emerging formats as optional experiments, not search/index/citation requirements. No hidden content, machine-only duplicate pages or blanket bot allowlists.
