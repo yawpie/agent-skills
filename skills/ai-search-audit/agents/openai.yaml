@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Search Audit"
+  short_description: "Audit website GEO, AEO, and AI search visibility"
+  default_prompt: "Use $ai-search-audit to assess this website for crawlability, answer quality, and AI search visibility, then produce an evidence-based remediation audit."
