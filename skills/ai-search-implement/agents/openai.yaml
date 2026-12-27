@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Search Implement"
+  short_description: "Implement and verify GEO, AEO, and AI search fixes"
+  default_prompt: "Use $ai-search-implement to apply verified findings from the AI search audit to this codebase and test the changes."

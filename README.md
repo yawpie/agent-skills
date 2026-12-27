@@ -10,6 +10,8 @@ Reusable agent skills for Codex and compatible agents. Each skill lives in its o
 | --- | --- |
 | [`atomic-commits`](skills/atomic-commits/SKILL.md) | Split task-related code changes into focused, reviewable, traceable Git commits with safety checks. |
 | [`audit-to-subtasks`](skills/audit-to-subtasks/SKILL.md) | Convert audit findings into an indexed folder of agent-ready Markdown task briefs with dependencies and verification. |
+| [`ai-search-audit`](skills/ai-search-audit/SKILL.md) | Audit website GEO, AEO, AI search visibility, and technical SEO with verified evidence. |
+| [`ai-search-implement`](skills/ai-search-implement/SKILL.md) | Implement and test evidence-based AI search improvements in a website codebase. |
 
 ## Install in Codex
 
@@ -18,6 +20,8 @@ Inside Codex, ask the skill installer:
 ```text
 $skill-installer install https://github.com/yawpie/agent-skills/tree/main/skills/atomic-commits
 $skill-installer install https://github.com/yawpie/agent-skills/tree/main/skills/audit-to-subtasks
+$skill-installer install https://github.com/yawpie/agent-skills/tree/main/skills/ai-search-audit
+$skill-installer install https://github.com/yawpie/agent-skills/tree/main/skills/ai-search-implement
 ```
 
 If the skill is not detected after installation, restart Codex.
@@ -40,6 +44,15 @@ Use `$audit-to-subtasks` to turn an existing audit into a remediation folder (pl
 $audit-to-subtasks Convert docs/audit.md into audit-remediation/, with an index and one independently verifiable Markdown file per task. Preserve finding IDs and dependencies.
 ```
 
+Audit a website and apply the verified findings in its codebase:
+
+```text
+$ai-search-audit Audit https://example.com for GEO, AEO and AI search. Write ai-search-audit.md with evidence and acceptance criteria.
+$ai-search-implement Apply verified findings from ai-search-audit.md in this repository. Test locally; do not deploy.
+```
+
+Optionally use `$audit-to-subtasks` between the two skills for a large remediation backlog.
+
 ## Repository layout
 
 ```text
@@ -51,7 +64,15 @@ agent-skills/
 └── skills/
     ├── atomic-commits/
     │   └── SKILL.md
-    └── audit-to-subtasks/
+    ├── audit-to-subtasks/
+    │   ├── SKILL.md
+    │   ├── agents/openai.yaml
+    │   └── references/
+    ├── ai-search-audit/
+    │   ├── SKILL.md
+    │   ├── agents/openai.yaml
+    │   └── references/
+    └── ai-search-implement/
         ├── SKILL.md
         ├── agents/openai.yaml
         └── references/
